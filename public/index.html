@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Share</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="topbar">
+    <div class="logo">Web<span>Share</span></div>
+
+    <div class="header-actions">
+        <div id="connection-status" class="status disconnected">Disconnected</div>
+
+        <button id="disconnect-button" class="btn ghost" disabled>
+            Disconnect
+        </button>
+    </div>
+    </header>
+
+
+    <!-- ================= DASHBOARD ================= -->
+    <section id="dashboard" class="dashboard">
+        <h2>What do you want to share?</h2>
+
+        <div class="choices">
+            <button class="choice" onclick="openFileShare()">
+                📁
+                <span>Share File</span>
+            </button>
+
+            <button class="choice" onclick="openTextShare()">
+                💬
+                <span>Share Text</span>
+            </button>
+        </div>
+
+        <button id="connect-button" class="btn primary">
+            Connect
+        </button>
+    </section>
+
+    <!-- ================= FILE SHARE ================= -->
+    <section id="file-section" class="section hidden">
+
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <h3>📁 File Sharing</h3>
+
+        <div id="drop-zone" class="upload">
+            Drag & drop file here
+            <span>or</span>
+            <button class="btn small" onclick="document.getElementById('file-input').click()">Select File</button>
+            <input type="file" id="file-input" hidden>
+        </div>
+
+        <button id="send-file-button" class="btn primary" disabled>
+            Send File
+        </button>
+
+        <div id="file-progress-container" class="progress">
+            <div id="file-progress-bar"></div>
+            <span id="file-progress-text"></span>
+        </div>
+
+        <!-- SHARED FILES -->
+        <div class="shared">
+            <h4>📥 Shared Files</h4>
+            <ul id="received-files-list"></ul>
+        </div>
+    </section>
+
+    <!-- ================= TEXT SHARE ================= -->
+    <section id="text-section" class="section hidden">
+
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <h3>💬 Text Sharing</h3>
+
+        <textarea id="message-input" placeholder="Type your message..."></textarea>
+
+        <button id="send-message-button" class="btn primary" disabled>
+            Send Message
+        </button>
+
+        <!-- SHARED MESSAGES -->
+        <div class="shared">
+            <h4>🗨 Shared Messages</h4>
+            <ul id="received-messages-list"></ul>
+        </div>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    function hideAll() {
+        document.getElementById('dashboard').classList.add('hidden');
+        document.getElementById('file-section').classList.add('hidden');
+        document.getElementById('text-section').classList.add('hidden');
+    }
+
+    function openFileShare() {
+        hideAll();
+        document.getElementById('file-section').classList.remove('hidden');
+    }
+
+    function openTextShare() {
+        hideAll();
+        document.getElementById('text-section').classList.remove('hidden');
+    }
+
+    function goBack() {
+        hideAll();
+        document.getElementById('dashboard').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
